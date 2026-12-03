@@ -1,0 +1,35 @@
+{
+  "name": "quotaenforcer",
+  "version": "0.1.0",
+  "description": "Tiered storage budget manager for JS: probe quota, allocate per-key budgets and survive QuotaExceededError with LRU eviction and tier-down writes. Zero dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "quotaenforcer": "bin/quotaenforcer.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "storage",
+    "quota",
+    "budget",
+    "lru",
+    "eviction",
+    "localstorage",
+    "tiered"
+  ],
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ]
+}
