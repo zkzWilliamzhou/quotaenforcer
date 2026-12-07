@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts
+          elif [ -f package.json ]; then
+            npm install --ignore-scripts --no-audit --no-fund
+          else
+            echo "package.json missing"
+            exit 1
+          fi
+      - name: Run tests
+        run: npm test
+      - name: Syntax check
+        run: |
+          files=$(git ls-files '*.js' '*.mjs' '*.cjs')
+          if [ -n "$files" ]; then
+            for f in $files; do node --check "$f"; done
+          fi
