@@ -7,21 +7,15 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      HUSKY: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --ignore-scripts
-          elif [ -f package.json ]; then
-            npm install --ignore-scripts --no-audit --no-fund
-          else
-            echo "package.json missing"
-            exit 1
-          fi
+        run: npm install --legacy-peer-deps --no-audit --no-fund
       - name: Run tests
         run: npm test
       - name: Syntax check
